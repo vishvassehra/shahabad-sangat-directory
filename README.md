@@ -1,12 +1,2 @@
-# Shahabad Sangat Directory
-
-Public, unauthenticated directory with Vercel serverless API and Supabase storage. No member data is bundled in this repository.
-
-## Deploy
-1. Create a Supabase project. Run schema.sql in SQL Editor.
-2. Upload these project files to a private GitHub repository (root, not nested folder).
-3. Import the repository into Vercel as Other framework. Add environment variables SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY. Never expose service role key in Git or frontend.
-4. Deploy. Open site. Import your original Shahabad Excel. Review import counts and confirm.
-5. Test add/edit/delete, reload, Excel export and Print / Save PDF. Browser print dialog: A4, portrait, disable browser headers if unwanted. Index uses section numbers, not physical page numbers.
-
-Import reads first sheet, locates Family's Name header, preserves mobile strings, appends and skips exact duplicates. Different mobile numbers are retained for manual review. Location can be typed or selected; no separate locality table. All exports include all records, regardless of filters. Concurrent edits are rejected; reload and retry. WARNING: Anyone on the internet can read, change or delete all records via the API. Do not import personal data without appropriate access controls. Use Supabase backups or periodic private Excel exports. Obtain permission before sharing personal contact data. Browser requires access to SheetJS CDN for Excel functions. No actual cloud deployment or live database test has been performed.
+# Sangat Directory v3
+Back up existing records using Excel export. Run migration_v3.sql in Supabase SQL Editor before deploying. It adds a teams column only; existing records are preserved. Replace repository files with this ZIP contents and commit. Existing Vercel environment variables remain unchanged. Old records display as Unassigned with blank address. Excel imports append and skip matching name/mobile/location; they do not update existing records. Print uses browser print / Save PDF; enable browser headers/footers for page numbers. Address falls back to existing location on printed pages. No authentication is included, as in the previous deployment: anyone with the URL can read or modify records. Restrict access before entering real addresses. No personal data included. Live Supabase and device testing not performed.
